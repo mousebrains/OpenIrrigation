@@ -1,8 +1,8 @@
-ruff>=0.9.0
-pytest>=8.0
+ruff>=0.17.8
+pytest>=9.2.0
 psycopg[binary]==3.3.10  # pinned: mypy checks against its types
 bandit==1.9.4
-pytest-cov>=6.0
+pytest-cov>=7.1.0
 mypy==2.5.0  # pinned: new releases report new errors; Dependabot bumps these monthly
 astral>=3.2  # real sunrise/sunset in the scheduler tests
 pyserial>=3.5
