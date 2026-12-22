@@ -37,7 +37,7 @@ def fetchPage(tStart:datetime.timedelta, params:dict,
     url = '{}{}'.format(urlBase, tStart.days)
     try:
         with urllib.request.urlopen(url, timeout=FETCH_TIMEOUT) as fd:
-            page = fd.read().decode('utf-8')
+            page = str(fd.read(), 'utf-8')
         logger.info('Loaded %s bytes from %s', len(page), url)
         if args.output:
             with open(args.output, 'w') as fp:

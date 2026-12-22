@@ -1,0 +1,13 @@
+# Security updates arrive on their own; this adds a monthly, grouped bump of the
+# Python tools pinned in requirements-dev.txt, so a release that breaks CI fails
+# its own PR.  PHPStan is pinned in workflows/main.yml, which Dependabot can't
+# read: bump it by hand.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      python-tools:
+        patterns: ['*']

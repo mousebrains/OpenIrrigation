@@ -172,8 +172,10 @@ def test_rebuild_on_both_dst_nights(db):
         assert SchedMain.doit(cur, args(night, start), LOGGER)
         rows = lawn_actions(cur, ids)
         assert rows
-        cur.execute("SELECT %s::date + '00:10'::time AT TIME ZONE 'America/Los_Angeles',"
-                    " %s::date + '06:00'::time AT TIME ZONE 'America/Los_Angeles';",
+        # Parenthesized: AT TIME ZONE binds tighter than +, and a bare time would
+        # be converted with today's UTC offset, not the night's
+        cur.execute("SELECT (%s::date + '00:10'::time) AT TIME ZONE 'America/Los_Angeles',"
+                    " (%s::date + '06:00'::time) AT TIME ZONE 'America/Los_Angeles';",
                     (night, night))
         (s, e) = (t.astimezone(UTC) for t in cur.fetchone())
         placed = {}
@@ -196,8 +198,8 @@ def test_rebuild_keeps_stations_out_of_a_poc_off(db):
     cur = tcur(db)
     ids = mkSite(cur, runTime=30, soak=10)
     day = datetime.date(2026, 10, 12)
-    cur.execute("SELECT %s::date + '00:00'::time AT TIME ZONE 'America/Los_Angeles',"
-                " %s::date + '05:30'::time AT TIME ZONE 'America/Los_Angeles';", (day, day))
+    cur.execute("SELECT (%s::date + '00:00'::time) AT TIME ZONE 'America/Los_Angeles',"
+                " (%s::date + '05:30'::time) AT TIME ZONE 'America/Los_Angeles';", (day, day))
     (offStart, offEnd) = (t.astimezone(UTC) for t in cur.fetchone())
     insert(cur, offStart, offEnd, ids["mv"], ids["manual"], None, day)
     start = datetime.datetime.combine(day - datetime.timedelta(days=1), datetime.time(12),

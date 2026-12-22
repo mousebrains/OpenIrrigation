@@ -107,7 +107,7 @@ class DB:
             if not db: break # open() already retried, so don't go round again
             try:
                 if qDict: # Create a cursor with a dictionary like cursor
-                    return db.cursor(row_factory=dict_row)  # type: ignore[call-overload, no-any-return]
+                    return db.cursor(row_factory=dict_row)  # type: ignore[arg-type, call-overload, no-any-return]
                 return db.cursor() # Create a non-dictionary cursor
             except Exception:
                 self.logger.exception('Unable to create a cursor for %s', self.dbName)
