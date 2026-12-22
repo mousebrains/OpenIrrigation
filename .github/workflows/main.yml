@@ -122,8 +122,8 @@ jobs:
     - uses: actions/setup-python@v7
       with:
         python-version: '3.14'
-    - name: Install bandit
-      run: pip install bandit
+    - name: Install dependencies  # bandit is pinned there
+      run: pip install -r requirements-dev.txt
     - name: Run bandit
       run: bandit -r scripts/ -c pyproject.toml
 
@@ -135,7 +135,7 @@ jobs:
       with:
         python-version: '3.14'
     - name: Install dependencies
-      run: pip install mypy psycopg[binary]
+      run: pip install -r requirements-dev.txt  # mypy and psycopg are pinned there
     - name: Run mypy
       run: mypy scripts/ --ignore-missing-imports --no-strict-optional
 
